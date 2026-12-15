@@ -470,7 +470,25 @@ Detailed evaluation results are available in Section 20 of the Jupyter Notebook.
 
 ## 🖼️ Application Screenshots
 
-Add screenshots to a `Screenshots/` folder after completing the final application fixes.
+### 1. Home Page
+![Home Page](Screenshots/01_home.png)
+
+### 2. KPI Results
+![KPI Results](Screenshots/02_kpi.png)
+
+### 3. Sales Chart
+![Sales Chart](Screenshots/03_chart.png)
+
+### 4. RAG Response
+![RAG Response](Screenshots/04_rag.png)
+
+### 5. Hybrid Response
+![Hybrid Response](Screenshots/05_hybrid.png)
+
+### 6. SQL Safety
+![SQL Safety](Screenshots/06_refuse.png)
+
+## Application Explanation 
 
 | Screenshot | Description |
 |---|---|
@@ -493,8 +511,17 @@ Aspiring Data Analyst | Python | SQL | Power BI | Generative AI
 
 ## ⭐ Project Status
 
-**Completed — AI-Powered Data Analyst Copilot**
+**<span style="color:green">Completed</span> — AI-Powered Data Analyst Copilot**
 
-Built as a Junior Data Analyst portfolio project.
+A portfolio project demonstrating practical skills in:
 
-*Project evaluation date: 21 October 2026.*
+- Python and SQL
+- MySQL Database Management
+- Generative AI and RAG
+- Text-to-SQL
+- Streamlit Application Development
+- Data Visualization using Plotly
+
+**Project Evaluation Date:** 21 October 2026
+
+**Built as:** Junior Data Analyst Portfolio Project
