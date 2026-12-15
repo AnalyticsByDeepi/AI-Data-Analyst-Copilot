@@ -256,7 +256,8 @@ The system also generates short business explanations based on calculated result
 ## 📁 Project Structure
 
 ```text
-GEN_PROJECT/
+AI-Data-Analyst-Copilot
+/
 │
 ├── vector_store/
 │
@@ -293,8 +294,8 @@ GEN_PROJECT/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd GEN_PROJECT
+git clone https://github.com/AnalyticsByDeepi/AI-Data-Analyst-Copilot.git
+cd AI-Data-Analyst-Copilot
 ```
 
 ### 2. Create a Virtual Environment
