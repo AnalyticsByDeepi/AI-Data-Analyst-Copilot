@@ -1,0 +1,7 @@
+.env
+.venv/
+AICOP*/
+__pycache__/
+.ipynb_checkpoints/
+logs/
+*.log

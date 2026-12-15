@@ -1,0 +1,16 @@
+# Core
+pandas
+numpy
+mysql-connector-python
+python-dotenv
+plotly
+streamlit
+
+# RAG
+sentence-transformers
+faiss-cpu
+pypdf
+
+# LLM provider: install ONLY the one you use
+anthropic
+# openai

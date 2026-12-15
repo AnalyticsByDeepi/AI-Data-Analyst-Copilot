@@ -1,0 +1,13 @@
+INFORMATION TECHNOLOGY POLICY
+
+1. Passwords: Passwords must have at least 12 characters and must be changed every 90 days. Passwords must never be shared or written down.
+
+2. Multi-factor authentication: Multi-factor authentication is mandatory for email, the VPN and all systems that hold customer data.
+
+3. Devices: Only company-approved software may be installed on company laptops. Personal USB storage devices are not allowed on company devices.
+
+4. Lost devices: A lost or stolen laptop or phone must be reported to the IT helpdesk within 24 hours.
+
+5. Data classification: Data is classified as Public, Internal or Confidential. Confidential data, including customer and order data, must not be stored on personal devices or sent to personal email accounts.
+
+6. Use of AI tools: Confidential data must not be pasted into public AI tools. Only AI tools approved by IT may be used with internal data.

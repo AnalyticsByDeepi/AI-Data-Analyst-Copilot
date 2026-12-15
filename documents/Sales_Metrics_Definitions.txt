@@ -1,0 +1,15 @@
+SALES METRICS DEFINITIONS
+
+1. Revenue: Revenue is the total item price of products sold, calculated as the sum of item prices. It excludes freight (shipping) charges. All amounts are in Brazilian Reais (BRL).
+
+2. Order: An order is one purchase placed by a customer. One order can contain several items from different sellers.
+
+3. Average order value: Average order value is total revenue divided by the number of orders that contain at least one item.
+
+4. Delivered order: An order counts as delivered only when its status is delivered.
+
+5. Cancellation rate: The cancellation rate is the number of canceled orders divided by the total number of orders.
+
+6. Late delivery: A delivery is late when the actual delivery date is after the estimated delivery date.
+
+7. Customer: A customer is counted by unique customer identifier, so a person who orders twice is one customer.

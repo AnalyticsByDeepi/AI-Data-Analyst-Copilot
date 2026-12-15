@@ -1,0 +1,110 @@
+[
+ {
+  "chunk_id": "Code_of_Conduct.txt#0",
+  "source": "Code_of_Conduct.txt",
+  "page": null,
+  "text": "CODE OF CONDUCT\n1. Respect: The company has zero tolerance for harassment, discrimination or bullying of any kind.\n2. Gifts: Gifts from vendors or customers worth more than INR 2,000 must be declared to the manager within 7 days. Cash gifts must never be accepted.\n3. Conflict of interest: Employees must disclose any personal or financial interest in a vendor, seller or customer to the compliance team before taking part in decisions about that party."
+ },
+ {
+  "chunk_id": "Code_of_Conduct.txt#1",
+  "source": "Code_of_Conduct.txt",
+  "page": null,
+  "text": "to the compliance team before taking part in decisions about that party.\n4. Confidentiality: Employees must not share confidential business information, including sales figures and customer data, outside the company.\n5. Reporting concerns: Concerns can be reported to the ethics helpline or the compliance team. The company does not allow retaliation against anyone who reports a concern in good faith."
+ },
+ {
+  "chunk_id": "Customer_Returns_Policy.txt#0",
+  "source": "Customer_Returns_Policy.txt",
+  "page": null,
+  "text": "CUSTOMER RETURNS AND CANCELLATION POLICY\n1. Cancellation: Customers can cancel an order free of charge before it is shipped. After shipping, the order must be refused on delivery or returned.\n2. Return period: Customers can return a product within 7 days of delivery for any reason. Products reported as defective or damaged can be returned within 30 days of delivery."
+ },
+ {
+  "chunk_id": "Customer_Returns_Policy.txt#1",
+  "source": "Customer_Returns_Policy.txt",
+  "page": null,
+  "text": "reported as defective or damaged can be returned within 30 days of delivery.\n3. Condition of returned items: Returned products must be unused and in original packaging, except for defective or damaged products.\n4. Refunds: Approved refunds are paid to the original payment method within 10 working days after the returned item is received."
+ },
+ {
+  "chunk_id": "IT_Policy.txt#0",
+  "source": "IT_Policy.txt",
+  "page": null,
+  "text": "INFORMATION TECHNOLOGY POLICY\n1. Passwords: Passwords must have at least 12 characters and must be changed every 90 days. Passwords must never be shared or written down.\n2. Multi-factor authentication: Multi-factor authentication is mandatory for email, the VPN and all systems that hold customer data.\n3. Devices: Only company-approved software may be installed on company laptops. Personal USB storage devices are not allowed on company devices."
+ },
+ {
+  "chunk_id": "IT_Policy.txt#1",
+  "source": "IT_Policy.txt",
+  "page": null,
+  "text": "laptops. Personal USB storage devices are not allowed on company devices.\n4. Lost devices: A lost or stolen laptop or phone must be reported to the IT helpdesk within 24 hours.\n5. Data classification: Data is classified as Public, Internal or Confidential. Confidential data, including customer and order data, must not be stored on personal devices or sent to personal email accounts."
+ },
+ {
+  "chunk_id": "IT_Policy.txt#2",
+  "source": "IT_Policy.txt",
+  "page": null,
+  "text": "must not be stored on personal devices or sent to personal email accounts.\n6. Use of AI tools: Confidential data must not be pasted into public AI tools. Only AI tools approved by IT may be used with internal data."
+ },
+ {
+  "chunk_id": "Leave_Policy.txt#0",
+  "source": "Leave_Policy.txt",
+  "page": null,
+  "text": "LEAVE POLICY\n1. Annual leave: Every full-time employee receives 18 paid annual leave days per calendar year. Up to 10 unused days can be carried forward to the next year. Unused days beyond 10 lapse on 31 December and are not paid out.\n2. Sick leave: Employees receive 8 paid sick days per year. A medical certificate is required when sick leave lasts more than 2 consecutive days."
+ },
+ {
+  "chunk_id": "Leave_Policy.txt#1",
+  "source": "Leave_Policy.txt",
+  "page": null,
+  "text": "certificate is required when sick leave lasts more than 2 consecutive days.\n3. Casual leave: Employees receive 6 casual leave days per year for urgent personal matters. Casual leave cannot be carried forward and cannot be combined with annual leave for more than 3 days in a row.\n4. Maternity and paternity leave: Eligible employees receive 26 weeks of paid maternity leave. Fathers receive 10 working days of paid paternity leave, to be taken within 6 months of the birth."
+ },
+ {
+  "chunk_id": "Leave_Policy.txt#2",
+  "source": "Leave_Policy.txt",
+  "page": null,
+  "text": "working days of paid paternity leave, to be taken within 6 months of the birth.\n5. How to apply: Request leave in the HR portal at least 3 working days before the start date, except for sick leave and emergencies. The reporting manager approves or rejects the request within 2 working days."
+ },
+ {
+  "chunk_id": "Medical_and_Insurance_Policy.txt#0",
+  "source": "Medical_and_Insurance_Policy.txt",
+  "page": null,
+  "text": "MEDICAL AND INSURANCE POLICY\n1. Group health insurance: Every full-time employee is covered under the company group health insurance with a sum insured of INR 500,000 per year.\n2. Dependants: The cover includes the employee, spouse and up to 2 children. Parents can be added at the employee's own cost during the annual enrolment window."
+ },
+ {
+  "chunk_id": "Medical_and_Insurance_Policy.txt#1",
+  "source": "Medical_and_Insurance_Policy.txt",
+  "page": null,
+  "text": "can be added at the employee's own cost during the annual enrolment window.\n3. Cashless treatment: Cashless treatment is available at network hospitals. For non-network hospitals, the employee pays first and submits a reimbursement claim within 30 days of discharge.\n4. Health check-up: The company pays for one preventive health check-up per employee each year."
+ },
+ {
+  "chunk_id": "Medical_and_Insurance_Policy.txt#2",
+  "source": "Medical_and_Insurance_Policy.txt",
+  "page": null,
+  "text": "The company pays for one preventive health check-up per employee each year.\n5. Waiting period: New employees are covered from their joining date. Pre-existing conditions are covered after a waiting period of 30 days."
+ },
+ {
+  "chunk_id": "Sales_Metrics_Definitions.txt#0",
+  "source": "Sales_Metrics_Definitions.txt",
+  "page": null,
+  "text": "SALES METRICS DEFINITIONS\n1. Revenue: Revenue is the total item price of products sold, calculated as the sum of item prices. It excludes freight (shipping) charges. All amounts are in Brazilian Reais (BRL).\n2. Order: An order is one purchase placed by a customer. One order can contain several items from different sellers.\n3. Average order value: Average order value is total revenue divided by the number of orders that contain at least one item."
+ },
+ {
+  "chunk_id": "Sales_Metrics_Definitions.txt#1",
+  "source": "Sales_Metrics_Definitions.txt",
+  "page": null,
+  "text": "total revenue divided by the number of orders that contain at least one item.\n4. Delivered order: An order counts as delivered only when its status is delivered.\n5. Cancellation rate: The cancellation rate is the number of canceled orders divided by the total number of orders.\n6. Late delivery: A delivery is late when the actual delivery date is after the estimated delivery date.\n7. Customer: A customer is counted by unique customer identifier, so a person who orders twice is one customer."
+ },
+ {
+  "chunk_id": "Travel_Policy.txt#0",
+  "source": "Travel_Policy.txt",
+  "page": null,
+  "text": "TRAVEL POLICY\n1. Approval: All business travel must be approved by the reporting manager at least 7 days before departure. International travel also needs approval from the department head.\n2. Flights: Domestic flights are booked in economy class. Business class is allowed only for flights longer than 6 hours and needs approval from a vice president."
+ },
+ {
+  "chunk_id": "Travel_Policy.txt#1",
+  "source": "Travel_Policy.txt",
+  "page": null,
+  "text": "only for flights longer than 6 hours and needs approval from a vice president.\n3. Hotels: The hotel limit is INR 6,000 per night in metro cities and INR 4,000 per night in other cities. Bookings above the limit need written approval before travel.\n4. Daily allowance: Employees receive a daily allowance of INR 1,500 for meals and local transport during approved trips."
+ },
+ {
+  "chunk_id": "Travel_Policy.txt#2",
+  "source": "Travel_Policy.txt",
+  "page": null,
+  "text": "allowance of INR 1,500 for meals and local transport during approved trips.\n5. Expense claims: Submit claims with original receipts within 15 days of returning from the trip. Claims submitted later than 15 days may be rejected. Alcohol, personal entertainment and traffic fines are not reimbursable."
+ }
+]

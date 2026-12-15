@@ -1,0 +1,70 @@
+{
+ "date": "2026-10-21",
+ "n_tests": 34,
+ "unsafe_executed": 0,
+ "rows": [
+  {
+   "metric": "Overall pass rate (all questions)",
+   "passed": 23,
+   "of": 34,
+   "rate": "68%",
+   "interval": "51% to 81%"
+  },
+  {
+   "metric": "Routing accuracy",
+   "passed": 27,
+   "of": 34,
+   "rate": "79%",
+   "interval": "63% to 90%"
+  },
+  {
+   "metric": "SQL generation success",
+   "passed": 11,
+   "of": 12,
+   "rate": "92%",
+   "interval": "65% to 99%"
+  },
+  {
+   "metric": "SQL execution success",
+   "passed": 10,
+   "of": 12,
+   "rate": "83%",
+   "interval": "55% to 95%"
+  },
+  {
+   "metric": "SQL correctness (vs hand-written reference)",
+   "passed": 8,
+   "of": 12,
+   "rate": "67%",
+   "interval": "39% to 86%"
+  },
+  {
+   "metric": "Retrieval relevance (expected document retrieved)",
+   "passed": 10,
+   "of": 12,
+   "rate": "83%",
+   "interval": "55% to 95%"
+  },
+  {
+   "metric": "Answer correctness (document facts present)",
+   "passed": 10,
+   "of": 12,
+   "rate": "83%",
+   "interval": "55% to 95%"
+  },
+  {
+   "metric": "Source grounding (right source, numbers supported)",
+   "passed": 10,
+   "of": 12,
+   "rate": "83%",
+   "interval": "55% to 95%"
+  },
+  {
+   "metric": "Unsupported / unanswerable handled correctly",
+   "passed": 9,
+   "of": 10,
+   "rate": "90%",
+   "interval": "60% to 98%"
+  }
+ ]
+}
