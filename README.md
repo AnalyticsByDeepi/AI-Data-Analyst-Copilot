@@ -256,8 +256,7 @@ The system also generates short business explanations based on calculated result
 ## 📁 Project Structure
 
 ```text
-AI-Data-Analyst-Copilot
-/
+AI-Data-Analyst-Copilot/
 │
 ├── vector_store/
 │
