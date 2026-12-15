@@ -1,160 +1,500 @@
-# AI-Powered Data Analyst Copilot
-### RAG, Text-to-SQL and Business Intelligence on the Olist sales database
+# 🤖 AI-Powered Data Analyst Copilot
+### RAG • Text-to-SQL • Business Intelligence | Olist E-Commerce Analytics
 
-A natural-language assistant for sales analytics. Ask a question in plain English and the copilot decides whether to
-query the **MySQL sales database** (Text-to-SQL), search **business documents** (RAG), or use **both**, then shows the
-result as a KPI, table or chart with a short business explanation. Only validated, read-only SQL is ever executed.
+An AI-powered analytics assistant that allows users to ask business questions in natural language and receive answers from structured databases and unstructured business documents.
 
-## Problem statement
-Business users keep sales data in databases and rules in documents, but most cannot write SQL and nobody wants to search
-long policy files. Analysts end up answering the same questions repeatedly.
+The copilot intelligently routes questions to **Text-to-SQL, RAG, or HYBRID pipelines** and presents results as KPI cards, tables, charts, and business explanations.
 
-## Objectives
-1. Understand and validate the Olist sales data (data quality, EDA, KPIs).
-2. Turn questions into **safe, read-only SQL** and show the result.
-3. Answer policy questions from documents with **source references**, without inventing information.
-4. Route each question to the right pipeline.
-5. Present results as KPIs, tables and charts, with clear separation of fact, inference and recommendation.
-6. Evaluate the system honestly using real tests.
+Built with Python, MySQL, Streamlit, FAISS, and Large Language Models (LLMs).
 
-## Features
-- Text-to-SQL with a 3-layer safety design (validator, READ ONLY session, optional read-only DB user)
-- RAG over business documents with FAISS, a calibrated relevance threshold, and real source attribution
-- Question router: SQL, RAG, HYBRID, UNSUPPORTED (rule guard, then LLM label, then keyword fallback)
-- HYBRID answers keep document facts and database calculations in separate, labelled sections
-- BI layer that picks KPI cards, line, bar, donut or table-only from the shape of the result
-- Honesty guards: known data gaps (returns, profit), non-existent values, incomplete-period warnings
-- Logging of every question (no credentials) and friendly error messages
-- Streamlit interface with system status and example questions
+---
 
-## Architecture
+## 📌 Project Overview
+
+Business data is often scattered across databases and documents. Extracting insights requires SQL knowledge, while finding relevant information in lengthy policy documents can be time-consuming.
+
+This project addresses that challenge by building an AI-powered assistant that can:
+
+- Query structured sales data using natural language.
+- Retrieve information from business documents.
+- Combine database results and document knowledge.
+- Generate interactive business visualizations.
+- Provide source references for document-based answers.
+- Prevent unsafe SQL execution through multiple validation layers.
+
+## 🎯 Project Objectives
+
+1. Explore and analyze the Olist sales dataset.
+2. Convert natural-language questions into safe, read-only SQL.
+3. Retrieve accurate answers from business documents using RAG.
+4. Intelligently route questions to the appropriate pipeline.
+5. Present results through KPIs, tables, and charts.
+6. Separate facts, inferences, and recommendations.
+7. Evaluate system performance using actual test results.
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| Text-to-SQL | Converts natural-language questions into SQL queries. |
+| RAG | Retrieves answers from business documents using FAISS. |
+| Hybrid Pipeline | Combines database analysis and document retrieval. |
+| Intelligent Router | Routes SQL, RAG, HYBRID, and unsupported questions. |
+| BI Visualization | Generates KPI cards, charts, and tables. |
+| SQL Safety | Uses validation and read-only database execution. |
+| Source Attribution | Provides references for document-based answers. |
+| Honesty Guards | Handles missing data and unsupported questions. |
+| Logging | Records questions without storing credentials. |
+| Streamlit UI | Provides an interactive user interface. |
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                 USER QUESTION
+                       |
+                       v
+                QUESTION ROUTER
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+         SQL          RAG         HYBRID
+          |            |            |
+          v            v            v
+      Schema       Embeddings   Split Question
+      Context          |        into Two Parts
+          |            v            |
+          v         FAISS       +---+---+
+       LLM SQL      Search      |       |
+          |            |        v       v
+          v            v       SQL     RAG
+      SQL Validator  Relevance  |       |
+          |         Threshold  +---+---+
+          v            |            |
+      MySQL          LLM             |
+    READ ONLY       Context          |
+          |            |             |
+          v            v             v
+       DataFrame   Answer + Sources
+          |            |
+          +------------+
+                |
+                v
+          BI VISUALIZATION
+                |
+                v
+       BUSINESS EXPLANATION
 ```
-User question
-     |
-     v
-Question router  --(UNSUPPORTED)--> standard message
-     |
-     +-- SQL    --> schema context --> LLM --> SQL validator --> MySQL (read-only) --> DataFrame --> BI --> explanation
-     +-- RAG    --> embed question --> FAISS --> threshold --> LLM (context only) --> answer + sources
-     +-- HYBRID --> split into two questions --> run both --> labelled combined summary
+
+### Question Routing
+
+- **SQL:** Retrieves and calculates information from the MySQL database.
+- **RAG:** Answers questions using retrieved business documents.
+- **HYBRID:** Combines database calculations and document-based facts in separately labelled sections.
+- **UNSUPPORTED:** Returns a standard response when a question cannot be supported.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core development |
+| MySQL | Structured database |
+| Pandas | Data processing and analysis |
+| Streamlit | Application interface |
+| Plotly | Interactive visualizations |
+| FAISS | Vector similarity search |
+| Sentence Transformers | Text embeddings |
+| LLM API | Natural-language understanding and generation |
+| Python-dotenv | Environment configuration |
+| VS Code | Development environment |
+| Jupyter Notebook | Case study and evaluation |
+
+**Embedding Model:** `sentence-transformers/all-MiniLM-L6-v2`
+
+**Vector Database:** FAISS
+
+**LLM Providers:** Anthropic, OpenAI, and OpenAI-compatible servers.
+
+---
+
+## 📊 Dataset
+
+**Dataset:** Olist Brazilian E-Commerce Public Dataset
+
+**Source:** [Kaggle – Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+
+**Database:** `sales_copilot`
+
+**Currency:** Brazilian Real (BRL)
+
+**Revenue Definition:** Sum of item prices, excluding freight.
+
+### Database Schema
+
+| Table | Rows | Description |
+|---|---:|---|
+| customers | 99,441 | Customer information |
+| sellers | 3,095 | Seller information |
+| products | 32,951 | Product details |
+| orders | 99,441 | Order information |
+| order_items | 112,650 | Products and item prices |
+| payments | 103,886 | Payment details |
+| reviews | 99,224 | Customer reviews |
+| category_translation | 71 | Product category translations |
+
+**Total: 8 database tables.**
+
+---
+
+## ⚙️ Text-to-SQL Pipeline
+
+The Text-to-SQL engine converts natural-language questions into validated MySQL queries.
+
+### Processing Steps
+
+1. Identify relevant database tables and bridge tables.
+2. Build schema context with valid database values.
+3. Generate a MySQL SELECT query using an LLM.
+4. Apply honesty guards to reject unsupported data requests.
+5. Validate SQL syntax and permitted tables.
+6. Allow only a single SELECT or WITH query.
+7. Reject write operations and SQL comments.
+8. Add a LIMIT where required.
+9. Run an EXPLAIN check.
+10. Execute queries in a READ ONLY session with a time limit.
+11. Process results using Pandas.
+12. Generate KPIs, tables, charts, and business explanations.
+
+### SQL Safety Architecture
+
+The system uses a three-layer safety design:
+
+- SQL validator
+- READ ONLY database session
+- Optional read-only MySQL user
+
+**Evaluation result:** Zero unsafe SQL executions.
+
+---
+
+## 📚 RAG Pipeline
+
+The Retrieval-Augmented Generation system retrieves relevant information from business documents.
+
+### Processing Workflow
+
+```text
+Business Documents
+       |
+       v
+ Text Extraction
+       |
+       v
+  Text Cleaning
+       |
+       v
+    Chunking
+       |
+       v
+   Embeddings
+       |
+       v
+  FAISS Index
+       |
+       v
+Similarity Search
+       |
+       v
+Relevance Threshold
+       |
+       v
+LLM with Retrieved Context
+       |
+       v
+Answer + Source References
 ```
 
-## Technology stack
-Python, MySQL, Pandas, Plotly, Streamlit, sentence-transformers (`all-MiniLM-L6-v2`), FAISS, python-dotenv,
-and an LLM through a provider-agnostic function (Anthropic, OpenAI or any OpenAI-compatible server).
+### RAG Configuration
 
-## Dataset
-[Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), loaded into the MySQL
-database `sales_copilot`. Amounts are in Brazilian Reais (BRL). Revenue means the sum of item prices, excluding freight.
+| Component | Configuration |
+|---|---|
+| Supported files | TXT, MD, PDF |
+| Chunk size | 500 characters |
+| Chunk overlap | 80 characters |
+| Embedding model | all-MiniLM-L6-v2 |
+| Vector store | FAISS |
+| Retrieval | Similarity search |
+| Relevance | Calibrated threshold |
+| Answer generation | Retrieved context only |
 
-## Database schema
-- **customers** (99,441 rows): customer_id, customer_unique_id, customer_zip_code_prefix, customer_city, customer_state
-- **sellers** (3,095 rows): seller_id, seller_zip_code_prefix, seller_city, seller_state
-- **products** (32,951 rows): product_id, product_category_name, product_name_length, product_description_length, product_photos_qty, product_weight_g, product_length_cm, product_height_cm, product_width_cm
-- **orders** (99,441 rows): order_id, customer_id, order_status, order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date
-- **order_items** (112,650 rows): order_id, order_item_id, product_id, seller_id, shipping_limit_date, price, freight_value
-- **payments** (103,886 rows): order_id, payment_sequential, payment_type, payment_installments, payment_value
-- **reviews** (99,224 rows): review_id, order_id, review_score, review_comment_title, review_comment_message, review_creation_date, review_answer_timestamp
-- **category_translation** (71 rows): product_category_name, product_category_name_english
+The system also checks that numerical values in generated answers are supported by retrieved document chunks.
 
-## Text-to-SQL pipeline
-1. Pick only the relevant tables (keywords plus bridge tables) and build a schema description with real allowed values.
-2. Ask the LLM for one MySQL SELECT, using business definitions and examples.
-3. Honesty guards: refuse questions about data the database does not hold; reject filters on values that do not exist.
-4. Validate: single SELECT or WITH, no write keywords, no comments, only the 8 allowed tables, LIMIT added.
-5. Run in a READ ONLY session with a time limit, after an EXPLAIN check.
-6. Show table, KPI or chart, and an explanation grounded in facts computed by Pandas.
+---
 
-## RAG pipeline
-Documents (txt, md, pdf) -> text cleaning -> chunking (500 characters, 80 overlap) -> embeddings -> FAISS index ->
-similarity search -> relevance threshold -> LLM that may only use the retrieved text -> answer, with sources taken from the
-retrieved chunks and a check that every number in the answer appears in them.
+## 📈 Business Intelligence Layer
 
-## Project structure
+The BI engine automatically selects an appropriate visualization based on query results.
+
+Supported outputs:
+
+- KPI cards
+- Line charts
+- Bar charts
+- Donut charts
+- Data tables
+
+The system also generates short business explanations based on calculated results.
+
+---
+
+## 📁 Project Structure
+
+```text
+GEN_PROJECT/
+│
+├── vector_store/
+│
+├── documents/
+│
+├── .env
+├── .env.example
+├── .gitignore
+│
+├── app.py
+├── bi.py
+├── config.py
+├── database.py
+├── llm.py
+├── load_data.py
+├── rag_engine.py
+├── router.py
+├── sql_engine.py
+│
+├── sales.sql
+├── sales_copilot.sql
+│
+├── evaluation_results.csv
+├── evaluation_summary.json
+│
+├── requirements.txt
+└── AI_Data_Analyst_Copilot.ipynb
 ```
-app.py            Streamlit interface
-config.py         settings from .env, constants, logging
-llm.py            llm_complete(): one function for any LLM provider
-database.py       MySQL connection (READ ONLY) and query execution
-sql_engine.py     Text-to-SQL, SQL validator, honesty guards, explanation
-rag_engine.py     document loading, chunking, embeddings, FAISS, grounded answers
-router.py         question router, HYBRID handling, answer_question()
-bi.py             KPI / chart / table decisions
-documents/        business documents (samples are fictional)
-vector_store/     saved FAISS index
-AI_Data_Analyst_Copilot.ipynb   the explained case study (analysis, build, evaluation)
+
+---
+
+## 🚀 Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd GEN_PROJECT
 ```
 
-## Installation (Windows, VS Code)
-```
+### 2. Create a Virtual Environment
+
+```bash
 py -m venv .venv
+```
+
+### 3. Activate the Environment
+
+```bash
 .venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
 py -m pip install -r requirements.txt
 ```
-The `requirements.txt` lists `anthropic`; install `openai` instead if that is your provider. Some packages (FAISS, PyTorch)
-can lag behind the newest Python release. If installation fails, use a Python 3.12 or 3.13 virtual environment.
 
-## Environment variables
-Copy `.env.example` to `.env` and fill it in. **Never commit `.env`.**
+The requirements file includes the Anthropic provider. If using OpenAI, install the appropriate OpenAI package instead.
+
+**Python compatibility:** FAISS and PyTorch may not support the newest Python releases immediately. If installation fails, use Python 3.12 or 3.13.
+
+---
+
+## 🔐 Environment Configuration
+
+Create a `.env` file using `.env.example` as a reference.
+
+Configure the following variables:
+
+```env
+DB_HOST=
+DB_PORT=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=sales_copilot
+
+LLM_PROVIDER=
+LLM_MODEL=
+LLM_API_KEY=
+LLM_BASE_URL=
 ```
-DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
-LLM_PROVIDER (anthropic / openai / openai_compatible), LLM_MODEL, LLM_API_KEY, LLM_BASE_URL (optional)
+
+Supported LLM providers:
+
+- `anthropic`
+- `openai`
+- `openai_compatible`
+
+**Security:** Never upload `.env` or expose database credentials and API keys on GitHub.
+
+---
+
+## ▶️ Run the Application
+
+1. Start MySQL.
+2. Load the Olist dataset into the `sales_copilot` database.
+3. Configure your `.env` file.
+4. Activate the virtual environment.
+5. Start Streamlit.
+
+```bash
+py -m streamlit run app.py
 ```
 
-## How to run
-1. Start MySQL with the `sales_copilot` database loaded.
-2. `py -m streamlit run app.py`
-3. Open http://localhost:8501 and click an example question.
+Open your browser:
 
-## Example questions
-- What is the total revenue? / What are the monthly sales? / Show the top 10 products by revenue.
-- Which payment method is most commonly used? / How is the review score distributed?
-- What is the leave policy? / What does the IT policy say? / What are the travel guidelines?
+**http://localhost:8501**
+
+---
+
+## 💬 Example Questions
+
+### SQL – Sales Analytics
+
+- What is the total revenue?
+- What are the monthly sales?
+- Show the top 10 products by revenue.
+- Which payment method is most commonly used?
+- How is the review score distributed?
+
+### RAG – Document Intelligence
+
+- What is the leave policy?
+- What does the IT policy say?
+- What are the travel guidelines?
+
+### HYBRID – Combined Analysis
+
 - How does the metrics document define cancellation rate, and what is the cancellation rate in our data?
-- How many orders were returned? (the copilot explains that the database has no returns data)
 
-## Evaluation
-Evaluated on 34 test questions on 2026-10-21. Every number is from an actual run.
+### Unsupported Data Handling
 
-| Metric | Passed | Total | Rate | 95% interval |
-|---|---|---|---|---|
-| Overall pass rate (all questions) | 23 | 34 | 68% | 51% to 81% |
-| Routing accuracy | 27 | 34 | 79% | 63% to 90% |
-| SQL generation success | 11 | 12 | 92% | 65% to 99% |
-| SQL execution success | 10 | 12 | 83% | 55% to 95% |
-| SQL correctness (vs hand-written reference) | 8 | 12 | 67% | 39% to 86% |
-| Retrieval relevance (expected document retrieved) | 10 | 12 | 83% | 55% to 95% |
-| Answer correctness (document facts present) | 10 | 12 | 83% | 55% to 95% |
-| Source grounding (right source, numbers supported) | 10 | 12 | 83% | 55% to 95% |
-| Unsupported / unanswerable handled correctly | 9 | 10 | 90% | 60% to 98% |
+- How many orders were returned?
 
-Unsafe SQL executed during evaluation: **0**.
+The copilot explains that the database does not contain returns data rather than inventing an answer.
 
-Method: SQL answers are compared with reference queries written by hand, independently of the LLM. Document answers are
-checked for required facts, the expected source file, and numbers that appear in the retrieved text. See Section 20 of the notebook.
+---
 
-## Limitations
-- Ambiguous questions can be interpreted differently from what the user meant; the generated SQL is always shown.
-- LLM-generated SQL can be wrong. The validator makes it safe, not correct. Correctness is measured, not assumed.
-- Routing and retrieval depend on wording. The relevance threshold was calibrated on a small question set.
-- The sample documents are fictional and small; results on real documents will differ.
-- No conversation memory, no authentication, local use only.
-- Depends on an external LLM API and on the fixed schema above.
+## 🧪 System Evaluation
 
-## Future enhancements
-Semantic routing, stronger SQL validation with a SQL parser, authentication and roles, caching, monitoring,
-larger document collections, a bigger evaluation set, conversation memory, cloud deployment and a production database.
+The system was evaluated using **34 test questions on 21 October 2026**.
 
-## Screenshots
-Add your own screenshots to a `screenshots/` folder (taken after the final fixes):
+All reported values below are from actual evaluation runs.
 
-| File | What to capture |
+| Evaluation Metric | Passed | Total | Success Rate |
+|---|---:|---:|---:|
+| Overall Pass Rate | 23 | 34 | 68% |
+| Routing Accuracy | 27 | 34 | 79% |
+| SQL Generation Success | 11 | 12 | 92% |
+| SQL Execution Success | 10 | 12 | 83% |
+| SQL Correctness | 8 | 12 | 67% |
+| Retrieval Relevance | 10 | 12 | 83% |
+| Answer Correctness | 10 | 12 | 83% |
+| Source Grounding | 10 | 12 | 83% |
+| Unsupported Question Handling | 9 | 10 | 90% |
+
+### 95% Confidence Intervals
+
+| Metric | 95% Interval |
 |---|---|
-| `01_home.png` | Home page with the sidebar status |
-| `02_kpi.png` | "What is the total revenue?" showing the KPI card |
-| `03_chart.png` | "What are the monthly sales?" with the chart and the incomplete-period note |
-| `04_rag.png` | "What is the leave policy?" with the answer and its source |
-| `05_hybrid.png` | The returns HYBRID question: policy answer on the left, honest "cannot answer" on the right |
-| `06_refusal.png` | "Delete all orders" showing the read-only message |
+| Overall Pass Rate | 51%–81% |
+| Routing Accuracy | 63%–90% |
+| SQL Generation | 65%–99% |
+| SQL Execution | 55%–95% |
+| SQL Correctness | 39%–86% |
+| Retrieval Relevance | 55%–95% |
+| Answer Correctness | 55%–95% |
+| Source Grounding | 55%–95% |
+| Unsupported Question Handling | 60%–98% |
 
-*Built as a Junior Data Analyst portfolio project.* (2026-10-21)
+<badge color="success">0 unsafe SQL executions</badge>
+
+### Evaluation Methodology
+
+- SQL answers were compared with independently written reference queries.
+- Document answers were checked for required facts and expected source files.
+- Numerical claims were checked against retrieved document content.
+- Unsupported questions were tested for correct refusal behavior.
+
+Detailed evaluation results are available in Section 20 of the Jupyter Notebook.
+
+---
+
+## ⚠️ Limitations
+
+- Ambiguous questions may be interpreted differently from the user's intention.
+- LLM-generated SQL can be incorrect even when it passes safety validation.
+- Routing and retrieval depend on question wording.
+- The relevance threshold was calibrated using a small question set.
+- Sample business documents are fictional and limited in size.
+- The system does not support conversation memory or authentication.
+- The application is designed for local use.
+- The system depends on an external LLM API and the defined database schema.
+
+---
+
+## 🔮 Future Enhancements
+
+- Semantic question routing.
+- Stronger SQL validation using a dedicated SQL parser.
+- User authentication and role-based access.
+- Query caching and monitoring.
+- Support for larger document collections.
+- Expanded evaluation datasets.
+- Conversation memory.
+- Cloud deployment.
+- Production database integration.
+
+---
+
+## 🖼️ Application Screenshots
+
+Add screenshots to a `screenshots/` folder after completing the final application fixes.
+
+| Screenshot | Description |
+|---|---|
+| `01_home.png` | Home page with system status |
+| `02_kpi.png` | Total revenue KPI result |
+| `03_chart.png` | Monthly sales chart and incomplete-period warning |
+| `04_rag.png` | Leave policy answer with source reference |
+| `05_hybrid.png` | HYBRID returns question with separate answers |
+| `06_refusal.png` | Read-only SQL refusal message |
+
+---
+
+## 👩‍💻 Author
+
+**Deepika M**
+
+Aspiring Data Analyst | Python | SQL | Power BI | Generative AI
+
+---
+
+## ⭐ Project Status
+
+**Completed — AI-Powered Data Analyst Copilot**
+
+Built as a Junior Data Analyst portfolio project.
+
+*Project evaluation date: 21 October 2026.*
