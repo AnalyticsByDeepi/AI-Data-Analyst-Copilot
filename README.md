@@ -470,7 +470,7 @@ Detailed evaluation results are available in Section 20 of the Jupyter Notebook.
 
 ## 🖼️ Application Screenshots
 
-Add screenshots to a `screenshots/` folder after completing the final application fixes.
+Add screenshots to a `Screenshots/` folder after completing the final application fixes.
 
 | Screenshot | Description |
 |---|---|
